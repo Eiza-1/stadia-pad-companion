@@ -177,6 +177,7 @@ fn main() {
             overlay::overlay_drag_end,
             tray::tray_action,
             tray::tray_ready,
+            tray::tray_loaded,
             tray::tray_set_autostart,
         ])
         .setup(move |app| {

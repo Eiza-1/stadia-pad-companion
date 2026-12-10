@@ -1,6 +1,6 @@
 // Tray right-click menu (tray.html): pad photo, name, connection and battery ring, then actions.
-// The window is created on right-click and destroyed when it loses focus (tray.rs), so nothing here
-// runs while you play.
+// The window is built hidden at startup and only shown and hidden (tray.rs); while hidden the page is
+// suspended, so nothing here runs while you play. Each open re-reads the settings and pad status.
 
 import { SCHEMES } from "./theme.js";
 
@@ -42,13 +42,28 @@ function status(s) {
   }
 }
 
-async function boot() {
+// Reads the settings and status again and draws them; resolves once the pad photo is decoded, so the
+// menu never appears half drawn.
+async function refresh() {
   const [settings, st] = await Promise.all([invoke("get_settings"), invoke("get_status")]);
   scheme(settings.pad_color);
   status(st);
+  $("auto").setAttribute("aria-checked", String(!!settings.start_with_windows));
+  await $("pad").decode().catch(() => {});
+}
+
+// Show, then play the entrance from the start.
+async function reveal() {
+  document.body.classList.remove("in");
+  await invoke("tray_ready");
+  requestAnimationFrame(() => document.body.classList.add("in"));
+}
+
+async function boot() {
+  await refresh();
   const auto = $("auto");
-  auto.setAttribute("aria-checked", String(!!settings.start_with_windows));
   tauri.event.listen("status", (e) => status(e.payload));
+  tauri.event.listen("menu-open", () => refresh().catch(() => {}).then(reveal));
 
   document.querySelectorAll("[data-a]").forEach((b) => (b.onclick = () => invoke("tray_action", { action: b.dataset.a })));
   auto.onclick = () => {
@@ -69,10 +84,8 @@ async function boot() {
   });
   document.addEventListener("contextmenu", (e) => e.preventDefault());
 
-  // Show once the photo is decoded, so the menu never appears half drawn.
-  await $("pad").decode().catch(() => {});
-  await invoke("tray_ready");
-  requestAnimationFrame(() => document.body.classList.add("in"));
+  // Loaded: tray.rs opens it now if a right-click is waiting, otherwise suspends it until one comes.
+  if (await invoke("tray_loaded")) requestAnimationFrame(() => document.body.classList.add("in"));
 }
 
-boot().catch(() => invoke("tray_ready"));
+boot().catch(() => invoke("tray_loaded"));
