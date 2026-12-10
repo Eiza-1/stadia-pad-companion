@@ -16,7 +16,7 @@ const MODES = [
 let strength, test, note, modes;
 
 export function init(el) {
-  el.innerHTML = `<h1>Rumble</h1><p class="lede">Games send vibration to the virtual Xbox controller. Pad Companion translates it for the Stadia pad's two motors (heavy on the left, light on the right) with the profile you pick, then applies your strength.</p>`;
+  el.innerHTML = `<h1>Vibration</h1><p class="lede">Games send vibration to the virtual Xbox controller. Pad Companion translates it for the Stadia pad's two motors (heavy on the left, light on the right) with the profile you pick, then applies your strength.</p>`;
   const grid = h(`<div class="grid2"></div>`);
 
   const prof = panel("Rumble profile", "vibration");

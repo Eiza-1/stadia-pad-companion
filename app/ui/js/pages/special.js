@@ -34,9 +34,6 @@ const ASSIST = {
 
 export function init(el) {
   el.innerHTML = `<h1>Special buttons</h1><p class="lede">The Assistant and Capture buttons have real jobs here. They never reach the game, so they can't trigger anything by accident.</p>`;
-  const pad = h(`<svg class="minipad"></svg>`);
-  el.append(pad);
-  renderPad(pad, current);
 
   const grid = h(`<div class="grid3"></div>`);
   const card = (icon, title, text, key, options) => {
@@ -56,7 +53,10 @@ export function init(el) {
   card(`<img src="assets/stadia.svg" alt="Stadia" style="height:30px">`, "Stadia button",
     "Works as the Xbox Guide button in games. Hold it for 1 s to open Pad Companion over any game.",
     "stadia", [{ value: "GuideHold", label: "Guide + hold" }, { value: "GuideOnly", label: "Guide only" }]);
-  el.append(grid);
+  // The settings come first; the live pad below shows which physical buttons they mean.
+  const pad = h(`<svg class="minipad"></svg>`);
+  el.append(grid, pad);
+  renderPad(pad, current);
 
   appInfo().then((info) => {
     const text = info.gemini_app ? "Uses your installed Gemini app." : "No Gemini app found, so Gemini opens in your default browser.";
@@ -67,7 +67,7 @@ export function init(el) {
 
   // Capture with: Automatic follows Game Bar, then Steam (in Steam games), NVIDIA, then AMD.
   segs.capture_tool = seg(TOOLS, settings.capture_tool, (v) => save((s) => (s.capture_tool = v)));
-  segs.capture_tool.classList.add("compact");
+  segs.capture_tool.classList.add("compact", "wrap");
   toolNote = h(`<div class="note-box info"><span class="ms">info</span><span></span></div>`);
   capture.append(h(`<div class="sublabel">Capture with</div>`), segs.capture_tool, toolNote);
   refreshCapture();

@@ -15,13 +15,16 @@
 :root {
   --spring: cubic-bezier(.34, 1.56, .64, 1);
   --emph: cubic-bezier(.2, 0, 0, 1);
+  --out: cubic-bezier(.16, 1, .3, 1);
   --font: "Roboto Flex", "Segoe UI Variable", system-ui, sans-serif;
-  /* dark Material You scheme; theme.js re-seeds these from the pad colour */
-  --primary: #ffb59c; --on-primary: #5c1900; --pc: #7a2a0e; --on-pc: #ffdbcf;
-  --sec-c: #5d4037; --surface: #141110; --sc-lowest: #0e0c0b; --sc-low: #1c1917; --sc: #211d1b;
-  --sc-high: #2b2725; --sc-highest: #36312f; --on-surface: #ede0dc; --on-sv: #d8c2bb;
-  --outline: #53433e; --glow: #ff4c1d;
-  --error: #ffb4ab; --on-error: #690005;
+  /* Cool charcoal layers, shared by every pad colour: ground, sidebar, panel, raised, overlay. */
+  --surface: #0b0d12; --sc-lowest: #0b0d12; --sc-low: #121620; --sc: #171c27; --sc-high: #1f2533; --sc-highest: #283041;
+  --on-surface: #f4f5fa; --on-sv: #9299aa; --outline: #4a5266; --line: rgb(255 255 255 / .07);
+  /* Accent: follows the chosen pad colour (theme.js re-seeds these). */
+  --primary: #ff8a5c; --on-primary: #2b0f04; --pc: #3d2219; --on-pc: #ffdccd; --sec-c: #2c2328; --glow: #ff4c1d;
+  /* State colours: only for state, never decoration. */
+  --ok: #42d392; --warn: #f5b84b; --error: #f06b78; --on-error: #2a0509; --info: #55c8ff;
+  --r-sm: 8px; --r: 12px; --r-lg: 16px;
   color-scheme: dark;
 }
 

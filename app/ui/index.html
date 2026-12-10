@@ -9,8 +9,6 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <div class="amb" aria-hidden="true"><b></b><b></b><img class="logo" src="assets/stadia.svg" alt=""></div>
-
   <!-- shared SVG paint servers for every pad drawing -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -21,11 +19,8 @@
   </svg>
 
   <header class="bar" data-tauri-drag-region>
-    <div class="brand"><img src="assets/stadia.svg" alt="">Pad Companion</div>
-    <button class="home" id="homeBtn" inert><span class="ms">home</span>Home</button>
-    <div class="tab" id="devTab" inert><span class="ms" id="tabIco">gamepad</span><span class="tname" id="tabName">Button mapping</span><button class="ib" id="tabClose" aria-label="Close, back to Home" title="Close"><span class="ms">close</span></button></div>
+    <div class="brand" data-tauri-drag-region><img src="assets/stadia.svg" alt="">Pad Companion</div>
     <div class="grow" data-tauri-drag-region></div>
-    <button class="ib" id="settingsBtn" aria-label="Other settings" title="Settings"><span class="ms">settings</span></button>
     <div class="win">
       <button class="ib" id="winMin" aria-label="Minimize"><span class="ms">remove</span></button>
       <button class="ib" id="winMax" aria-label="Maximize"><span class="ms">crop_square</span></button>
@@ -33,73 +28,41 @@
     </div>
   </header>
 
-  <div class="banners" id="banners"></div>
-
-  <!-- ============ HOME ============ -->
-  <section class="view" id="homeV">
-    <div class="devcard">
-      <div class="stage" id="stage" role="button" tabindex="0" aria-label="Configure the controller">
-        <div class="tilt" id="tilt">
-          <div class="padwrap" id="pw">
-            <svg class="home-pad cur"></svg>
-            <svg class="home-pad next"></svg>
-          </div>
-        </div>
-      </div>
-      <div class="meta">
-        <h2>Stadia Controller</h2>
-        <div class="row">
-          <div class="conn">
-            <div class="cpill" id="connPill"><span class="ms" id="connIco">link_off</span><span id="connTxt">Not connected</span></div>
-            <div class="cpill" id="battPill" hidden><span class="ms" id="battIco">battery_full</span><span id="battTxt"></span></div>
-          </div>
-          <div class="tools">
-            <button class="ib" id="palBtn" aria-label="Pad colour" title="Pad colour" aria-haspopup="dialog" aria-expanded="false" aria-controls="palPop"><span class="ms">palette</span></button>
-            <button class="ib" id="fwBtn" aria-label="Firmware" title="Firmware" aria-haspopup="dialog" aria-expanded="false" aria-controls="fwPop"><span class="ms">memory</span></button>
-            <button class="ib" id="manBtn" aria-label="User manual (opens in your browser)" title="User manual"><span class="ms">menu_book</span></button>
-          </div>
-        </div>
-        <div class="subhint" id="connHint" hidden>Plug in the cable, or hold Stadia + Y for 2 s to pair over Bluetooth.</div>
-      </div>
-      <div class="pop" id="palPop" role="dialog" aria-label="Pad colour" inert>
-        <div class="pop-h"><b>Pad colour</b><small id="palName"></small></div>
-        <div class="swgrid" id="swgrid" role="radiogroup" aria-label="Pad colour"></div>
-      </div>
-      <div class="pop" id="fwPop" role="dialog" aria-label="Firmware" inert>
-        <div class="pop-h"><b>Firmware</b><small id="fwSub"></small></div>
-        <dl class="fwlist" id="fwList"></dl>
-        <div class="fwempty" id="fwEmpty"><span class="ms">link_off</span>Connect the controller to read its firmware.</div>
-        <button class="pbtn" id="fwCopy"><span class="ms">content_copy</span>Copy details</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DEVICE ============ -->
-  <section class="view" id="devV" inert>
+  <div class="shell">
     <aside class="side">
-      <div class="devhead"><div><small><span class="ms" id="dhConnIco">link_off</span><span id="dhConn">Not connected</span></small><b>Stadia Controller</b></div></div>
-      <button class="prof" id="profChip"><span id="profName">Profile · Default</span><span class="ms">chevron_right</span></button>
-      <div class="sec">Controller</div>
-      <button class="nav on" data-p="mapping"><span class="ms">gamepad</span>Button mapping</button>
-      <button class="nav" data-p="special"><span class="ms">auto_awesome</span>Special buttons</button>
-      <button class="nav" data-p="performance"><span class="ms">speed</span>Performance</button>
-      <button class="nav" data-p="sticks"><span class="ms">joystick</span>Sticks &amp; triggers</button>
-      <button class="nav" data-p="rumble"><span class="ms">vibration</span>Rumble</button>
-      <button class="nav" data-p="profiles"><span class="ms">bookmarks</span>Profiles</button>
-      <button class="nav" data-p="other"><span class="ms">tune</span>Other settings</button>
+      <button class="prof" id="profChip" title="Switch or edit profiles"><span class="ms">bookmarks</span><span class="pt"><small>Profile</small><b id="profName">Default</b></span><span class="ms">chevron_right</span></button>
+      <nav class="navlist" aria-label="Pages">
+        <button class="nav" data-p="overview"><span class="ms">space_dashboard</span>Overview</button>
+        <div class="sec">Controls</div>
+        <button class="nav" data-p="mapping"><span class="ms">gamepad</span>Button mapping</button>
+        <button class="nav" data-p="special"><span class="ms">auto_awesome</span>Special buttons</button>
+        <button class="nav" data-p="sticks"><span class="ms">joystick</span>Stick settings</button>
+        <button class="nav" data-p="triggers"><span class="ms">swap_vert</span>Trigger settings</button>
+        <button class="nav" data-p="rumble"><span class="ms">vibration</span>Vibration</button>
+        <button class="nav" data-p="performance"><span class="ms">speed</span>Performance</button>
+        <div class="sec">App</div>
+        <button class="nav" data-p="profiles"><span class="ms">bookmarks</span>Profiles</button>
+        <button class="nav" data-p="other"><span class="ms">settings</span>Settings</button>
+      </nav>
       <div class="grow"></div>
+      <div class="sidestat" id="sideStat"><i class="dot"></i><span class="ms" id="dhConnIco">link_off</span><span id="dhConn">Not connected</span></div>
       <button class="foot" id="bugBtn"><span class="ms">bug_report</span>Report a bug</button>
     </aside>
-    <div class="content">
-      <div class="page on" id="p-mapping"></div>
-      <div class="page" id="p-special"></div>
-      <div class="page" id="p-performance"></div>
-      <div class="page" id="p-sticks"></div>
-      <div class="page" id="p-rumble"></div>
-      <div class="page" id="p-profiles"></div>
-      <div class="page" id="p-other"></div>
-    </div>
-  </section>
+    <main class="content">
+      <div class="banners" id="banners"></div>
+      <div class="pages">
+        <div class="page" id="p-overview"></div>
+        <div class="page" id="p-mapping"></div>
+        <div class="page" id="p-special"></div>
+        <div class="page" id="p-sticks"></div>
+        <div class="page" id="p-triggers"></div>
+        <div class="page" id="p-rumble"></div>
+        <div class="page" id="p-performance"></div>
+        <div class="page" id="p-profiles"></div>
+        <div class="page" id="p-other"></div>
+      </div>
+    </main>
+  </div>
 
   <div class="toast" id="toast" role="status"><span class="ms">check_circle</span><span></span></div>
 </body>

@@ -1,26 +1,26 @@
 import { colorPad } from "./pad.js";
 
-// Material You dark schemes seeded from each Stadia pad colour (tonal sets from the approved mockup).
-// The pads themselves are product photos (assets/pads); `hi` is the pressed-control highlight on them.
+// Each Stadia pad colour seeds the app's accent; the charcoal surfaces stay the same for all of them
+// (tokens.css). The pads themselves are product photos (assets/pads); `hi` is the pressed-control
+// highlight on them, where the accent would not show on that photo.
+
+const BASE = { surf: "#0b0d12", l0: "#0b0d12", l1: "#121620", l2: "#171c27", l3: "#1f2533", l4: "#283041", on: "#f4f5fa", sv: "#9299aa", ol: "#4a5266" };
 
 export const SCHEMES = {
-  JustBlack: { name: "Just Black", swatch: "#282828",
-    glow: "#ff4c1d",
-    pri: "#ffb59c", onp: "#5c1900", pc: "#7a2a0e", onpc: "#ffdbcf", sec: "#5d4037", surf: "#141110", l0: "#0e0c0b", l1: "#1c1917", l2: "#211d1b", l3: "#2b2725", l4: "#36312f", on: "#ede0dc", sv: "#d8c2bb", ol: "#53433e" },
-  ClearlyWhite: { name: "Clearly White", swatch: "#e7ebea", hi: "#ff4c1d",
-    glow: "#d7dcea",
-    pri: "#c3c7cf", onp: "#2c3137", pc: "#43474e", onpc: "#dfe2eb", sec: "#41474f", surf: "#121316", l0: "#0d0e10", l1: "#1a1b1e", l2: "#1f2023", l3: "#292a2d", l4: "#343538", on: "#e3e2e6", sv: "#c4c6cf", ol: "#44474e" },
-  Wasabi: { name: "Wasabi", swatch: "#cae4db", hi: "#3b6b25",
-    glow: "#8fbf6e",
-    pri: "#b1d18a", onp: "#1f3701", pc: "#354e16", onpc: "#cdeda3", sec: "#3f4a34", surf: "#11140e", l0: "#0c0f09", l1: "#191d16", l2: "#1e211a", l3: "#282b24", l4: "#33362e", on: "#e1e4d5", sv: "#c4c8ba", ol: "#44483d" },
-  NightBlue: { name: "Founder's Edition Night Blue", swatch: "#202634",
-    glow: "#4a6fb5",
-    pri: "#aac7ff", onp: "#0a305f", pc: "#284777", onpc: "#d6e3ff", sec: "#3d4758", surf: "#111318", l0: "#0c0e12", l1: "#191c20", l2: "#1d2024", l3: "#282a2f", l4: "#33353a", on: "#e2e2e9", sv: "#c4c6d0", ol: "#44474e" },
+  JustBlack: { ...BASE, name: "Just Black", swatch: "#282828", glow: "#ff4c1d",
+    pri: "#ff8a5c", onp: "#2b0f04", pc: "#3d2219", onpc: "#ffdccd", sec: "#2c2328" },
+  ClearlyWhite: { ...BASE, name: "Clearly White", swatch: "#e7ebea", hi: "#ff4c1d", glow: "#8b7cff",
+    pri: "#a597ff", onp: "#160f3d", pc: "#2c2752", onpc: "#e3deff", sec: "#252440" },
+  // Chartreuse, like the pad's stick rings: the state green (--ok) must stay unmistakable next to it.
+  Wasabi: { ...BASE, name: "Wasabi", swatch: "#cae4db", hi: "#3b6b25", glow: "#c9dc4f",
+    pri: "#d4e15c", onp: "#252900", pc: "#33361a", onpc: "#eef3b5", sec: "#2a2b1f" },
+  NightBlue: { ...BASE, name: "Founder's Edition Night Blue", swatch: "#202634", glow: "#4a6fb5",
+    pri: "#7fb0ff", onp: "#04214a", pc: "#1b2c4a", onpc: "#d6e4ff", sec: "#1d2638" },
 };
 
 export let current = "JustBlack";
 
-/** Re-seeds the whole app scheme and switches every pad photo (except the Home card, which wipes) to a colour. */
+/** Re-seeds the app accent and switches every pad photo to a colour. */
 export function applyScheme(color) {
   const p = SCHEMES[color] || SCHEMES.JustBlack;
   current = SCHEMES[color] ? color : "JustBlack";
@@ -32,7 +32,7 @@ export function applyScheme(color) {
   // Pressed-control highlight: a colour that stands out on this pad's photo (default: the accent).
   if (p.hi) root.setProperty("--hi", p.hi);
   else root.removeProperty("--hi");
-  document.querySelectorAll("svg.pad:not(.home-pad)").forEach((s) => colorPad(s, current));
+  document.querySelectorAll("svg.pad").forEach((s) => colorPad(s, current));
   // Rebuilt drawings start neutral: let the live pad state redraw on the one in view.
   window.dispatchEvent(new Event("viewchange"));
 }

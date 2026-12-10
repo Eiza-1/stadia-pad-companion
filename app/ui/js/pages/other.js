@@ -1,4 +1,4 @@
-// Other settings: start with Windows, hide pad from games, Gemini (key, answer voice, overlay position),
+// Settings: start with Windows, hide pad from games, Gemini (key, answer voice, overlay position),
 // logs, version, drivers.
 
 import { settings, status, save, onSettings, onStatus, invoke, appInfo } from "../ipc.js";
@@ -8,9 +8,11 @@ let start, hide, kv, voiceSeg, voicePick, sizeSlider, sizeSeg, animSeg, listenSe
 const SIZES = [{ value: 82, label: "Compact" }, { value: 100, label: "Standard" }, { value: 120, label: "Large" }];
 const pct = () => Math.round((settings.overlay_scale ?? 1) * 100);
 const quick = (p) => (SIZES.some((o) => o.value === p) ? p : null);
+/** Builder credit, shown once at the bottom of Settings. */
+const CREDIT = { name: "Eiza™", url: "https://github.com/Eiza-1" };
 
 export function init(el) {
-  el.innerHTML = `<h1>Other settings</h1><p class="lede">Pad Companion keeps running in the tray when you close this window, so the controller keeps working. To quit, right-click the tray icon and choose Quit.</p>`;
+  el.innerHTML = `<h1>Settings</h1><p class="lede">Pad Companion keeps running in the tray when you close this window, so the controller keeps working. To quit, right-click the tray icon and choose Quit.</p>`;
   const p = panel("General", "tune");
   start = toggle({ label: "Start with Windows", desc: "Starts quietly in the tray when you sign in.", checked: settings.start_with_windows,
     onChange: (v) => save((s) => (s.start_with_windows = v)) });
@@ -26,7 +28,12 @@ export function init(el) {
 
   const grid = h(`<div class="grid2"></div>`);
   grid.append(p, about, geminiPanel());
-  el.append(grid);
+  const credit = h(`<p class="credit">Built by <a href="${CREDIT.url}" target="_blank" rel="noopener noreferrer"></a></p>`);
+  const link = credit.querySelector("a");
+  link.textContent = CREDIT.name;
+  // The app's webview doesn't open new windows: hand the link to the default browser.
+  link.onclick = (e) => { e.preventDefault(); invoke("open_external", { url: CREDIT.url }); };
+  el.append(grid, credit);
 
   appInfo().then((i) => { kv.dataset.version = i.version; renderAbout(); });
   onSettings(() => {
