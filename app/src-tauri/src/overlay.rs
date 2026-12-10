@@ -436,7 +436,7 @@ fn open(app: &AppHandle) {
         }
     });
     let h = app.clone();
-    let _ = app.run_on_main_thread(move || {
+    crate::build_window(move || {
         if h.get_webview_window(LABEL).is_some() {
             return;
         }
@@ -645,7 +645,7 @@ fn emit_dim(app: &AppHandle, payload: serde_json::Value) {
 /// The dim (and, while sharing, the red frame) over the whole screen the game is on.
 fn open_dim(app: &AppHandle, front: isize) {
     let h = app.clone();
-    let _ = app.run_on_main_thread(move || {
+    crate::build_window(move || {
         if h.get_webview_window(DIM_LABEL).is_some() {
             return;
         }

@@ -25,6 +25,19 @@ impl AppState {
     }
 }
 
+/// Runs `f`, which checks for and builds a webview window, on its own short-lived thread. Building on
+/// the main thread deadlocks whenever that thread is inside a WebView2 callback, which is where every
+/// synchronous command runs: the tray menu's Open button left a blank, frozen window this way. From
+/// another thread Tauri hands the build to its event loop. The lock keeps two quick requests from
+/// both finding the window missing and building it twice.
+pub fn build_window(f: impl FnOnce() + Send + 'static) {
+    static BUILDING: Mutex<()> = Mutex::new(());
+    std::thread::spawn(move || {
+        let _one_at_a_time = BUILDING.lock().unwrap_or_else(|e| e.into_inner());
+        f();
+    });
+}
+
 /// Shows the window, creating it if needed. Safe to call from any thread.
 pub fn open_window(app: &AppHandle) {
     open_window_at(app, None);
@@ -33,7 +46,7 @@ pub fn open_window(app: &AppHandle) {
 /// Shows the window on a configuration page (e.g. "other" for Settings), or as it was when `None`.
 pub fn open_window_at(app: &AppHandle, page: Option<&'static str>) {
     let handle = app.clone();
-    let _ = app.run_on_main_thread(move || {
+    build_window(move || {
         if let Some(w) = handle.get_webview_window("main") {
             let _ = w.unminimize();
             let _ = w.show();

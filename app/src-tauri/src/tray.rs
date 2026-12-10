@@ -65,11 +65,14 @@ static LOADED: AtomicBool = AtomicBool::new(false);
 static OPEN_PENDING: AtomicBool = AtomicBool::new(false);
 
 /// Builds the menu hidden, so a right-click only has to show it: starting WebView2 on every click took
-/// most of a second. Built from its own thread, as Tauri asks, so it never blocks the event loop.
+/// most of a second.
 fn prewarm(app: &AppHandle) {
     LOADED.store(false, Ordering::SeqCst);
     let handle = app.clone();
-    std::thread::spawn(move || {
+    crate::build_window(move || {
+        if handle.get_webview_window(MENU).is_some() {
+            return;
+        }
         let built = WebviewWindowBuilder::new(&handle, MENU, WebviewUrl::App("tray.html".into()))
             .title("Pad Companion menu")
             .decorations(false)
@@ -194,13 +197,13 @@ fn toggle_menu(app: &AppHandle, at: PhysicalPosition<f64>) {
 /// What the menu's buttons do.
 #[tauri::command]
 pub fn tray_action(app: AppHandle, action: String) {
+    hide_menu(&app);
     match action.as_str() {
         "open" => open_window(&app),
         "settings" => open_window_at(&app, Some("other")),
         "quit" => quit(&app),
         _ => {}
     }
-    hide_menu(&app);
 }
 
 /// The menu's Start with Windows switch. Saved here rather than by the menu page, and sent to the main
