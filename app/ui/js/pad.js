@@ -1,16 +1,15 @@
-// The Stadia pad: the real product photo for the chosen colour, brought to life. Each control is a
+// The Stadia pad: a real photo of the controller (assets/pad.png), brought to life. Each control is a
 // piece of the photo itself: pressed buttons sink into the shell, the D-pad arm and bumpers dip, the
 // stick caps slide with the sticks, and L2 / R2 fill bars sit above it (triggers aren't in a front photo).
 // Every element that reacts carries data-k (the button flag name), so mapping/live views find it.
-// Photos and per-colour control positions come from scripts/make_pad_images.py.
+// Control positions are measured on the photo (pad-points.js).
 
 import { PAD_W, PAD_H, POINTS } from "./pad-points.js";
 
 /** Room above the photo (photo pixels) for the trigger bars. */
 export const PAD_TOP = 60;
 const TOP = PAD_TOP;
-const KEYS = Object.keys(POINTS);
-const keyOf = (k) => (POINTS[k] ? k : "JustBlack");
+const keyOf = () => "Stadia";
 
 /** viewBox height for a colour (photo + trigger room, if the pad shows trigger bars). */
 const viewH = (key, top = TOP) => PAD_H[key] + top;
@@ -61,7 +60,7 @@ function clipShape({ c, r, e }) {
 function markup(key, bars = true) {
   const p = POINTS[key];
   const id = `pd${++seq}`;
-  const img = `assets/pads/${key}.png`;
+  const img = "assets/pad.png";
   const photo = (clip, cls = "") =>
     `<image class="${cls}" href="${img}" x="0" y="0" width="${PAD_W}" height="${PAD_H[key]}" preserveAspectRatio="none" clip-path="url(#${clip})"/>`;
   // Trigger bars are centred on the L2 / R2 points, so mapping leader lines land on them.
@@ -111,26 +110,17 @@ function markup(key, bars = true) {
     ${stick("l", "L3")}${stick("r", "R3")}`;
 }
 
-/** Draws the pad for a colour key (e.g. "Wasabi") into an <svg>. */
-export function renderPad(svgEl, key) {
+/** Draws the pad into an <svg>. */
+export function renderPad(svgEl) {
   svgEl.classList.add("pad");
-  colorPad(svgEl, key, true);
+  draw(svgEl);
 }
 
-/** Switches a drawn pad to another colour (rebuilt, so every part is fresh; live state is redrawn by
- *  the caller's "viewchange"). */
-export function colorPad(svgEl, key, force = false) {
-  const k = keyOf(key);
-  if (!force && svgEl.dataset.pad === k) return;
-  svgEl.dataset.pad = k;
+function draw(svgEl) {
+  const k = keyOf();
   const bars = barsOf(svgEl), top = bars ? TOP : 0;
   svgEl.setAttribute("viewBox", `0 ${-top} ${PAD_W} ${viewH(k, top)}`);
   svgEl.innerHTML = markup(k, bars);
-}
-
-/** Warms the image cache so a colour switch shows the new photo at once. */
-export function preloadPads() {
-  for (const k of KEYS) new Image().src = `assets/pads/${k}.png`;
 }
 
 const pressedOf = (buttons) => new Set(buttons ? String(buttons).split(" | ") : []);

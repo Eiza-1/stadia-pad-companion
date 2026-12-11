@@ -1,6 +1,7 @@
 // Performance: what the pad's link really delivers (measured, per connection), Basic / Competitive,
 // and live measurements from the bridge.
 
+import { stage } from "../stage.js";
 import { settings, status, save, onSettings, onStatus } from "../ipc.js";
 import { h, panel } from "../ui.js";
 
@@ -8,7 +9,6 @@ let links, linkNote, modes, statEls = {}, spark, history = [];
 
 export function init(el) {
   el.innerHTML = `<h1>Performance</h1><p class="lede">Pad Companion forwards every report the moment it arrives, with several reads always queued so bursts are never dropped. These settings tune the rest.</p>`;
-  const grid = h(`<div class="grid2"></div>`);
 
   // Measured on the pad (bridge_cli --bench): its firmware sends 125 reports/s on both links. Windows
   // already polls USB every 4 ms, so no polling driver can raise it; Bluetooth bunches reports per link.
@@ -30,7 +30,6 @@ export function init(el) {
   modeCard("Basic", "Basic", "eco", "Low latency tuned for everyday play. Light smoothing hides tiny stick jitter; Windows power management is left alone.");
   modeCard("Competitive", "Competitive", "rocket_launch", "No smoothing, input thread at game priority with a 1 ms system timer while a pad is connected. Uses a little more PC power; pad battery use stays about the same.");
   mode.append(modes);
-  grid.append(rate, mode);
 
   const live = panel("Live input", "monitoring", `<p>Measured on the last 1024 reports. Move the sticks to see it update.</p>`);
   const stats = h(`<div class="stats"></div>`);
@@ -42,7 +41,7 @@ export function init(el) {
   }
   spark = h(`<svg class="spark" viewBox="0 0 300 56" preserveAspectRatio="none"><path class="area"/><path class="line"/></svg>`);
   live.append(stats, spark);
-  el.append(grid, h(`<div style="height:16px"></div>`), live);
+  stage(el, { left: [{ panel: rate, at: "USB" }], right: [{ panel: mode, at: "STADIA" }, { panel: live }] });
 
   window.addEventListener("padstats", (e) => showStats(e.detail));
   onSettings(refresh);

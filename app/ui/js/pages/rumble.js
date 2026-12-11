@@ -1,6 +1,7 @@
 // Rumble: the Rumble Translation Engine profile for the active pad profile (pad-core rumble.rs), the
 // master strength, and a Test rumble that plays a fixed scene through the selected profile.
 
+import { stage } from "../stage.js";
 import { profile, save, onSettings, onStatus, invoke, status, toast } from "../ipc.js";
 import { h, slider, panel } from "../ui.js";
 
@@ -17,8 +18,6 @@ let strength, test, note, modes;
 
 export function init(el) {
   el.innerHTML = `<h1>Vibration</h1><p class="lede">Games send vibration to the virtual Xbox controller. Pad Companion translates it for the Stadia pad's two motors (heavy on the left, light on the right) with the profile you pick, then applies your strength.</p>`;
-  const grid = h(`<div class="grid2"></div>`);
-
   const prof = panel("Rumble profile", "vibration");
   modes = h(`<div class="modes"></div>`);
   for (const [value, title, icon, text] of MODES) {
@@ -41,8 +40,7 @@ export function init(el) {
   note = h(`<div class="note-box info" hidden><span class="ms">usb</span><span>Rumble works over the USB cable. Over Bluetooth, Windows can't deliver vibration to this pad, a limit of its Bluetooth firmware, so plug in the cable to feel it. Everything else works as usual.</span></div>`);
   str.append(strength, note, test, scene);
 
-  grid.append(prof, str);
-  el.append(grid);
+  stage(el, { left: [{ panel: prof, at: "GRIP_L" }], right: [{ panel: str, at: "GRIP_R" }] });
 
   const refresh = () => {
     strength.set(profile().rumble_pct);

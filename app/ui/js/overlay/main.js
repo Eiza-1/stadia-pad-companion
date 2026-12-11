@@ -30,11 +30,10 @@ const size = () => ({ height: height(), width: Math.ceil(BASE_WIDTH * scale) });
 const report = () => ready && invoke("overlay_resize", size());
 new ResizeObserver(report).observe($("ov"));
 
-/** Pill size, entrance animation and the Windows accent colour (Settings › Gemini, live). */
+/** Pill size and entrance animation (Settings › Gemini, live). The accent is the app's own orange. */
 function applyStyle(st) {
   scale = Math.min(1.4, Math.max(0.7, Number(st.scale) || 1));
   document.documentElement.style.setProperty("--s", String(scale));
-  if (st.accent) document.documentElement.style.setProperty("--accent", st.accent);
   document.body.dataset.anim = st.anim || "Glow";
   report();
 }

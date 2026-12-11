@@ -1,8 +1,7 @@
 // Special buttons: Assistant → Gemini overlay (tap to type, hold to talk) or the Gemini app, Capture → screenshot / recording
 // with Game Bar, Steam, NVIDIA or AMD, Stadia → Guide (+ hold).
 
-import { renderPad } from "../pad.js";
-import { current } from "../theme.js";
+import { stage } from "../stage.js";
 import { settings, save, invoke, onSettings, appInfo } from "../ipc.js";
 import { h, seg } from "../ui.js";
 
@@ -35,12 +34,10 @@ const ASSIST = {
 export function init(el) {
   el.innerHTML = `<h1>Special buttons</h1><p class="lede">The Assistant and Capture buttons have real jobs here. They never reach the game, so they can't trigger anything by accident.</p>`;
 
-  const grid = h(`<div class="grid3"></div>`);
   const card = (icon, title, text, key, options) => {
     const p = h(`<section class="panel special"><div class="icon">${icon}</div><h3>${title}</h3><p>${text}</p></section>`);
     segs[key] = seg(options, settings[key], (v) => save((s) => (s[key] = v)));
     p.append(segs[key]);
-    grid.append(p);
     return p;
   };
   const gemini = card(`<img src="assets/gemini-light.svg" alt="Gemini">`, "Assistant button", ASSIST.Overlay,
@@ -50,13 +47,10 @@ export function init(el) {
   const capture = card(`<span class="ms">screenshot_monitor</span>`, "Capture button",
     "Tap for an instant screenshot. Hold for half a second to start recording; hold again to stop.",
     "capture", [{ value: "TapHold", label: "Tap + hold" }, { value: "Off", label: "Off" }]);
-  card(`<img src="assets/stadia.svg" alt="Stadia" style="height:30px">`, "Stadia button",
+  const stadia = card(`<img src="assets/stadia.svg" alt="Stadia" style="height:30px">`, "Stadia button",
     "Works as the Xbox Guide button in games. Hold it for 1 s to open Pad Companion over any game.",
     "stadia", [{ value: "GuideHold", label: "Guide + hold" }, { value: "GuideOnly", label: "Guide only" }]);
-  // The settings come first; the live pad below shows which physical buttons they mean.
-  const pad = h(`<svg class="minipad"></svg>`);
-  el.append(grid, pad);
-  renderPad(pad, current);
+  stage(el, { left: [{ panel: gemini, at: "ASSISTANT" }, { panel: stadia, at: "STADIA" }], right: [{ panel: capture, at: "CAPTURE" }] });
 
   appInfo().then((info) => {
     const text = info.gemini_app ? "Uses your installed Gemini app." : "No Gemini app found, so Gemini opens in your default browser.";

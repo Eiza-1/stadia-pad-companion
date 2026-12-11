@@ -1,7 +1,6 @@
-// Boot: load settings + status, theme the app, wire the title bar and the pages.
+// Boot: load settings + status, wire the title bar and the pages.
 
-import { init, invoke, listen, settings } from "./ipc.js";
-import { applyScheme } from "./theme.js";
+import { init, invoke, listen } from "./ipc.js";
 import { applyPadState } from "./pad.js";
 import { initDevice, showPage, renderStatus, LIVE_PAGES, page } from "./device.js";
 
@@ -17,9 +16,7 @@ function syncLive() {
 
 async function boot() {
   const { status } = await init();
-  applyScheme(settings.pad_color); // before building pages, so they render in the saved colour
   initDevice();
-  applyScheme(settings.pad_color); // again, to colour the pad drawings the pages just created
   renderStatus(status);
 
   $("winMin").onclick = () => invoke("window_minimize");

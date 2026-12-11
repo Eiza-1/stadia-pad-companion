@@ -1,6 +1,7 @@
 // Stick settings: radial dead zone and response curve, with a live preview of the raw stick
 // position (grey) and what games receive (coloured).
 
+import { stage } from "../stage.js";
 import { profile, save, onSettings } from "../ipc.js";
 import { h, seg, slider, panel } from "../ui.js";
 
@@ -26,10 +27,7 @@ function stickPanel(side, title) {
 
 export function init(el) {
   el.innerHTML = `<h1>Stick settings</h1><p class="lede">The dead zone ignores small movements around the centre; the curve shapes how fast the stick ramps up. Smooth gives fine aim near the centre, Aggressive reaches full speed sooner.</p>`;
-  const grid = h(`<div class="grid2"></div>`);
-  grid.append(stickPanel("left", "Left stick"), stickPanel("right", "Right stick"));
-
-  el.append(grid);
+  stage(el, { left: [{ panel: stickPanel("left", "Left stick"), at: "L3" }], right: [{ panel: stickPanel("right", "Right stick"), at: "R3" }] });
   onSettings(refresh);
   refresh();
 

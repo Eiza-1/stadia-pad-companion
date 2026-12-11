@@ -17,14 +17,15 @@
   --emph: cubic-bezier(.2, 0, 0, 1);
   --out: cubic-bezier(.16, 1, .3, 1);
   --font: "Roboto Flex", "Segoe UI Variable", system-ui, sans-serif;
-  /* Cool charcoal layers, shared by every pad colour: ground, sidebar, panel, raised, overlay. */
-  --surface: #0b0d12; --sc-lowest: #0b0d12; --sc-low: #121620; --sc: #171c27; --sc-high: #1f2533; --sc-highest: #283041;
-  --on-surface: #f4f5fa; --on-sv: #9299aa; --outline: #4a5266; --line: rgb(255 255 255 / .07);
-  /* Accent: follows the chosen pad colour (theme.js re-seeds these). */
-  --primary: #ff8a5c; --on-primary: #2b0f04; --pc: #3d2219; --on-pc: #ffdccd; --sec-c: #2c2328; --glow: #ff4c1d;
+  /* One theme: warm bronze-black layers (ground, low, panel, raised, overlay) under a near-black bezel. */
+  --bezel: #060504; --surface: #100c0a; --sc-lowest: #100c0a; --sc-low: #16110e; --sc: #1c1612; --sc-high: #261e19; --sc-highest: #322821;
+  --on-surface: #f7efe8; --on-sv: #b8a89b; --outline: #5e4c40; --line: rgb(255 226 200 / .08);
+  /* The one accent: actions, live input and the underglow. */
+  --primary: #ff7a1f; --on-primary: #1c0a00; --pc: #3a2213; --on-pc: #ffd9bf; --sec-c: #2a211b; --glow: #ff6a00;
   /* State colours: only for state, never decoration. */
-  --ok: #42d392; --warn: #f5b84b; --error: #f06b78; --on-error: #2a0509; --info: #55c8ff;
-  --r-sm: 8px; --r: 12px; --r-lg: 16px;
+  --ok: #5fd38d; --warn: #ffd166; --error: #ff5d5d; --on-error: #2a0505; --info: #7cc4ff;
+  /* Display voice: Roboto Flex at its widest. */
+  --r-sm: 10px; --r: 14px; --r-lg: 20px;
   color-scheme: dark;
 }
 

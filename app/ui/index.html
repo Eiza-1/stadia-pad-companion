@@ -19,8 +19,9 @@
   </svg>
 
   <header class="bar" data-tauri-drag-region>
-    <div class="brand" data-tauri-drag-region><img src="assets/stadia.svg" alt="">Pad Companion</div>
+    <div class="brand" data-tauri-drag-region><img src="assets/stadia.svg" alt="">PAD COMPANION</div>
     <div class="grow" data-tauri-drag-region></div>
+    <span class="sidestat" id="sideStat"><i class="dot"></i><span class="ms" id="dhConnIco">link_off</span><span id="dhConn">Not connected</span></span>
     <div class="win">
       <button class="ib" id="winMin" aria-label="Minimize"><span class="ms">remove</span></button>
       <button class="ib" id="winMax" aria-label="Maximize"><span class="ms">crop_square</span></button>
@@ -28,41 +29,33 @@
     </div>
   </header>
 
-  <div class="shell">
-    <aside class="side">
-      <button class="prof" id="profChip" title="Switch or edit profiles"><span class="ms">bookmarks</span><span class="pt"><small>Profile</small><b id="profName">Default</b></span><span class="ms">chevron_right</span></button>
-      <nav class="navlist" aria-label="Pages">
-        <button class="nav" data-p="overview"><span class="ms">space_dashboard</span>Overview</button>
-        <div class="sec">Controls</div>
-        <button class="nav" data-p="mapping"><span class="ms">gamepad</span>Button mapping</button>
-        <button class="nav" data-p="special"><span class="ms">auto_awesome</span>Special buttons</button>
-        <button class="nav" data-p="sticks"><span class="ms">joystick</span>Stick settings</button>
-        <button class="nav" data-p="triggers"><span class="ms">swap_vert</span>Trigger settings</button>
-        <button class="nav" data-p="rumble"><span class="ms">vibration</span>Vibration</button>
-        <button class="nav" data-p="performance"><span class="ms">speed</span>Performance</button>
-        <div class="sec">App</div>
-        <button class="nav" data-p="profiles"><span class="ms">bookmarks</span>Profiles</button>
-        <button class="nav" data-p="other"><span class="ms">settings</span>Settings</button>
-      </nav>
-      <div class="grow"></div>
-      <div class="sidestat" id="sideStat"><i class="dot"></i><span class="ms" id="dhConnIco">link_off</span><span id="dhConn">Not connected</span></div>
-      <button class="foot" id="bugBtn"><span class="ms">bug_report</span>Report a bug</button>
-    </aside>
-    <main class="content">
-      <div class="banners" id="banners"></div>
-      <div class="pages">
-        <div class="page" id="p-overview"></div>
-        <div class="page" id="p-mapping"></div>
-        <div class="page" id="p-special"></div>
-        <div class="page" id="p-sticks"></div>
-        <div class="page" id="p-triggers"></div>
-        <div class="page" id="p-rumble"></div>
-        <div class="page" id="p-performance"></div>
-        <div class="page" id="p-profiles"></div>
-        <div class="page" id="p-other"></div>
-      </div>
-    </main>
-  </div>
+  <main class="screen">
+    <nav class="notch" aria-label="Pages" data-tauri-drag-region>
+      <button class="nav" data-p="overview">Overview</button>
+      <button class="nav" data-p="mapping">Mapping</button>
+      <button class="nav" data-p="special">Buttons</button>
+      <button class="nav" data-p="sticks">Sticks</button>
+      <button class="nav" data-p="triggers">Triggers</button>
+      <button class="nav" data-p="rumble">Vibration</button>
+      <button class="nav" data-p="performance">Performance</button>
+      <button class="nav" data-p="other">Settings</button>
+    </nav>
+    <div class="corner">
+      <button class="prof" id="profChip" title="Switch or edit profiles"><small>Profile</small><b id="profName">Default</b><span class="ms">north_east</span></button>
+    </div>
+    <div class="banners" id="banners"></div>
+    <div class="pages">
+      <div class="page" id="p-overview"></div>
+      <div class="page" id="p-mapping"></div>
+      <div class="page" id="p-special"></div>
+      <div class="page" id="p-sticks"></div>
+      <div class="page" id="p-triggers"></div>
+      <div class="page" id="p-rumble"></div>
+      <div class="page" id="p-performance"></div>
+      <div class="page" id="p-profiles"></div>
+      <div class="page" id="p-other"></div>
+    </div>
+  </main>
 
   <div class="toast" id="toast" role="status"><span class="ms">check_circle</span><span></span></div>
 </body>

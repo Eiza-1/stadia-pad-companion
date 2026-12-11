@@ -1,6 +1,7 @@
 // Settings: start with Windows, hide pad from games, Gemini (key, answer voice, overlay position),
 // logs, version, drivers.
 
+import { stage } from "../stage.js";
 import { settings, status, save, onSettings, onStatus, invoke, appInfo } from "../ipc.js";
 import { h, toggle, panel, seg, slider } from "../ui.js";
 
@@ -22,18 +23,25 @@ export function init(el) {
 
   const about = panel("About", "info");
   kv = h(`<dl class="kv"></dl>`);
-  const logs = h(`<button class="btn tonal" style="margin-top:16px"><span class="ms">folder_open</span>Open log folder</button>`);
+  const logs = h(`<button class="btn tonal"><span class="ms">folder_open</span>Open log folder</button>`);
   logs.onclick = () => invoke("open_log_folder");
-  about.append(kv, logs);
+  const bug = h(`<button class="btn tonal" id="bugBtn"><span class="ms">bug_report</span>Report a bug</button>`);
+  const acts = h(`<div class="acts"></div>`);
+  acts.append(logs, bug);
+  about.append(kv, acts);
 
-  const grid = h(`<div class="grid2"></div>`);
-  grid.append(p, about, geminiPanel());
+  // Profiles have no tab of their own: the profile name at the top right opens them, and so does this.
+  const profBtn = h(`<button class="btn tonal"><span class="ms">bookmarks</span>Manage profiles</button>`);
+  profBtn.onclick = () => document.getElementById("profChip").click();
+  p.append(h(`<div class="acts"></div>`));
+  p.lastChild.append(profBtn);
   const credit = h(`<p class="credit">Built by <a href="${CREDIT.url}" target="_blank" rel="noopener noreferrer"></a></p>`);
   const link = credit.querySelector("a");
   link.textContent = CREDIT.name;
   // The app's webview doesn't open new windows: hand the link to the default browser.
   link.onclick = (e) => { e.preventDefault(); invoke("open_external", { url: CREDIT.url }); };
-  el.append(grid, credit);
+  stage(el, { left: [{ panel: p }, { panel: geminiPanel() }, { panel: about }], side: true });
+  el.querySelector(".ocol.l").append(credit);
 
   appInfo().then((i) => { kv.dataset.version = i.version; renderAbout(); });
   onSettings(() => {

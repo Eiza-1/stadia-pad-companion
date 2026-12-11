@@ -1,5 +1,6 @@
 // Profiles: named sets of mapping, sticks, triggers and rumble. "Default" always exists.
 
+import { stage } from "../stage.js";
 import { settings, profile, save, onSettings, toast } from "../ipc.js";
 import { h, panel } from "../ui.js";
 
@@ -21,8 +22,7 @@ export function init(el) {
     toast(`Created ${name}`);
   };
   p.append(list, add);
-  p.style.maxWidth = "640px";
-  el.append(p);
+  stage(el, { left: [{ panel: p }], side: true });
   onSettings(render);
   render();
 }

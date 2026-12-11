@@ -19,13 +19,13 @@
 :root {
   color-scheme: normal;
   --s: 1;
-  --accent: #4f7cff; /* the Windows accent colour replaces this (overlay_style) */
+  --accent: #ff7a1f; /* the app's one accent: the overlay shares the main window's theme */
   --font: "Google Sans Flex", "Google Sans", "Noto 3D", "Segoe UI Emoji", system-ui, sans-serif;
-  --text: #e3e3e8;
-  --dim: #a8adb5;
-  --blue: color-mix(in srgb, var(--accent) 45%, #1d3157);
-  --blue-hi: #a8c7fa;
-  --on-blue: #e8efff;
+  --text: #f7efe8;
+  --dim: #b8a89b;
+  --blue: color-mix(in srgb, var(--accent) 40%, #2a1a10);
+  --blue-hi: #ffb27a;
+  --on-blue: #fff1e6;
   --err: #f2b8b5;
 }
 
@@ -37,7 +37,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; s
 
 /* Dark glass with shaded 3D edges: a lit top rim, a darker lower lip, a soft drop shadow. */
 .glass {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, #262a33) 0%, #171a20 55%, #111318 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, #2c231d) 0%, #1a1410 55%, #120d0a 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .14),
     inset 0 -3px 8px rgba(0, 0, 0, .55),
@@ -57,19 +57,19 @@ svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; s
 .pill { position: relative; z-index: 1; display: flex; align-items: center; height: 64px; padding: 0 12px 0 14px; border-radius: 99px; overflow: hidden; }
 .pill > * { position: relative; z-index: 1; }
 .handle { position: absolute !important; top: 0; left: 50%; translate: -50% 0; width: 90px; height: 14px; cursor: grab; z-index: 2 !important; }
-.handle::before { content: ""; position: absolute; top: 5px; left: 50%; translate: -50% 0; width: 36px; height: 4px; border-radius: 4px; background: #4a4f57; }
+.handle::before { content: ""; position: absolute; top: 5px; left: 50%; translate: -50% 0; width: 36px; height: 4px; border-radius: 4px; background: #5e4c40; }
 .icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none; }
 .icon:hover, .share:hover { background-color: rgba(255, 255, 255, .06); }
 #plus svg { width: 22px; height: 22px; stroke-width: 2.4; }
 #live svg { width: 22px; height: 22px; stroke-width: 2.4; }
 .field { flex: 1; min-width: 0; margin: 0 12px 0 8px; height: 40px; border: 0; outline: none; background: none; color: var(--text); font: 400 18px var(--font); letter-spacing: .2px; caret-color: var(--blue-hi); }
-.field::placeholder { color: #c9ccd2; opacity: 1; }
+.field::placeholder { color: #cdbfb3; opacity: 1; }
 /* Long questions shrink to stay readable in the pill. */
 .field.long { font-size: 16px; }
 .field.longer { font-size: 14px; }
 .mic { display: grid; place-items: center; width: 44px; height: 44px; margin-right: 6px; border-radius: 50%; flex: none; background: var(--blue); color: var(--on-blue); transition: background .2s, color .2s; }
 .mic svg { width: 22px; height: 22px; stroke-width: 2.4; }
-body.talk .mic { background: var(--blue-hi); color: #0b1d3a; }
+body.talk .mic { background: var(--blue-hi); color: #2a1200; }
 body.talk .field::placeholder { color: var(--dim); }
 .hint { min-height: 0; margin: -4px 0 0; padding: 0 22px; font-size: 13px; color: var(--dim); }
 .hint:empty { display: none; }
@@ -130,7 +130,7 @@ body[data-anim="Fade"].enter #pillbox, body[data-anim="Fade"].enter .share { ani
 #kb .sugg button { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: 99px; font-size: 14px; }
 #kb .sugg button:hover { filter: brightness(1.2); }
 #kb .sugg button.on { background: var(--blue); }
-#kb .sugg kbd { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; font: 600 10px var(--font); background: var(--blue-hi); color: #0b1d3a; }
+#kb .sugg kbd { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; font: 600 10px var(--font); background: var(--blue-hi); color: #2a1200; }
 #kb .rail { display: flex; align-items: center; gap: 3px; height: 58px; padding: 0 16px; border-radius: 99px; }
 #kb .rail span { width: 20px; text-align: center; font-size: 15px; color: rgba(227, 227, 232, .5); font-family: var(--font); }
 #kb .rail span.n1 { font-size: 18px; color: rgba(227, 227, 232, .82); }
@@ -175,7 +175,7 @@ body[data-anim="Fade"].enter #pillbox, body[data-anim="Fade"].enter .share { ani
 .ghost, .primary { height: 40px; padding: 0 18px; border-radius: 99px; font-size: 14px; font-weight: 500; }
 .ghost { background: rgba(255, 255, 255, .07); }
 .ghost:hover { background: rgba(255, 255, 255, .12); }
-.primary { background: var(--blue-hi); color: #0b1d3a; }
+.primary { background: var(--blue-hi); color: #2a1200; }
 .msg { min-height: 18px; margin: 8px 0 0 !important; font-size: 13px !important; color: var(--dim) !important; }
 .msg.err { color: var(--err) !important; }
 

@@ -17,7 +17,7 @@ body[data-glass="Solid"] { --tint: .78; --tintEdge: .88; }
 body.live #cards, body.live #pillwrap, body.live #keycard { display: none; }
 
 .lpanel { position: relative; width: 560px; height: 470px; border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; align-items: center;
-  background: radial-gradient(120% 95% at 50% 42%, rgba(16, 19, 28, var(--tint)) 45%, rgba(16, 19, 28, var(--tintEdge)) 100%);
+  background: radial-gradient(120% 95% at 50% 42%, rgba(22, 16, 12, var(--tint)) 45%, rgba(22, 16, 12, var(--tintEdge)) 100%);
   box-shadow: 0 30px 70px rgba(0, 0, 0, .42), 0 8px 20px rgba(0, 0, 0, .25); }
 /* Entrance: starts as the pill (600 x 64, fully round) and springs out and up. */
 body[data-anim="Glow"] .lpanel { transition: width .7s var(--spring), height .7s var(--spring), border-radius .7s var(--spring); }
@@ -47,9 +47,9 @@ body[data-anim="Fade"] #livewrap.from-pill .lpanel { opacity: 0; }
   -webkit-mask: radial-gradient(120% 120% at 50% 50%, transparent 56%, #000 76%); mask: radial-gradient(120% 120% at 50% 50%, transparent 56%, #000 76%); }
 body[data-glass="Solid"] .lspec { opacity: .7; }
 
-.ltop { display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 15px; color: #c9ccd2; }
+.ltop { display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 15px; color: #e2d4c8; }
 .ltop .spark { width: 16px; height: 16px; background: conic-gradient(from 200deg, #4285f4, #9b72cb, #d96570, #4285f4); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
-.lstate { margin-top: 2px; min-height: 20px; font-size: 13px; color: #a8adb5; }
+.lstate { margin-top: 2px; min-height: 20px; font-size: 13px; color: #b8a89b; }
 
 /* The orb: blurred Google colours turning inside a breathing sphere; --lv swells it with the voice. */
 .lstage { position: relative; width: 260px; height: 230px; margin-top: 4px; display: grid; place-items: center; }

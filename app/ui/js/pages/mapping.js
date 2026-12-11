@@ -2,7 +2,6 @@
 // Clicking a chip opens a menu of Xbox targets.
 
 import { renderPad, padPoints, padAspect, PAD_W, PAD_TOP } from "../pad.js";
-import { current } from "../theme.js";
 import { settings, profile, save, onSettings } from "../ipc.js";
 import { h } from "../ui.js";
 
@@ -19,7 +18,8 @@ const DEFAULT = { A: "A", B: "B", X: "X", Y: "Y", LB: "LB", RB: "RB", L3: "L3", 
   MENU: "Start", STADIA: "Guide", DPAD_UP: "DpadUp", DPAD_DOWN: "DpadDown", DPAD_LEFT: "DpadLeft", DPAD_RIGHT: "DpadRight",
   L2_CLICK: null, R2_CLICK: null };
 const LEFT = ["L2_CLICK", "LB", "OPTIONS", "DPAD_UP", "DPAD_LEFT", "DPAD_RIGHT", "DPAD_DOWN", "L3"];
-const RIGHT = ["R2_CLICK", "RB", "MENU", "STADIA", "Y", "X", "B", "A", "R3"];
+// Ordered by where each control sits on the pad, top to bottom, so no two leader lines cross.
+const RIGHT = ["R2_CLICK", "RB", "MENU", "Y", "B", "X", "A", "R3", "STADIA"];
 
 let root, stage, svg, lines, chips = {};
 
@@ -41,7 +41,7 @@ export function init(el) {
   stage = el.querySelector(".mapstage");
   svg = el.querySelector(".bigpad");
   lines = el.querySelector(".lines");
-  renderPad(svg, current);
+  renderPad(svg);
   for (const k of [...LEFT, ...RIGHT]) {
     const c = h(`<button class="chip"><small>${NAMES[k]}</small><span></span></button>`);
     c.onclick = (e) => openMenu(k, c, e);
@@ -75,8 +75,8 @@ function layout() {
   const W = stage.clientWidth, H = stage.clientHeight;
   if (!W || !H) return;
   // The pad photo and its control positions follow the chosen colour (each photo is its own shot).
-  const pts = padPoints(current);
-  const padW = Math.min(560, W - 2 * 190), padH = padW * padAspect(current);
+  const pts = padPoints();
+  const padW = Math.min(560, W - 2 * 190), padH = padW * padAspect();
   const left = (W - padW) / 2, top = Math.max(20, (H - padH) / 2 - 10);
   Object.assign(svg.style, { left: `${left}px`, top: `${top}px`, width: `${padW}px`, height: `${padH}px` });
   const s = padW / PAD_W;

@@ -1,6 +1,7 @@
 // Trigger settings: where a press starts counting, where it reaches full, and hair trigger, with a
 // live bar per trigger showing how far it is pulled (tick) and what games receive (fill).
 
+import { stage } from "../stage.js";
 import { profile, save, onSettings } from "../ipc.js";
 import { h, slider, toggle, panel } from "../ui.js";
 
@@ -28,9 +29,7 @@ export function init(el) {
   }
   test.append(bars);
 
-  const grid = h(`<div class="grid2"></div>`);
-  grid.append(range, test);
-  el.append(grid);
+  stage(el, { left: [{ panel: range, at: "L2_CLICK" }], right: [{ panel: test, at: "R2_CLICK" }], bars: true });
   onSettings(refresh);
   refresh();
 

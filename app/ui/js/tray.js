@@ -2,23 +2,10 @@
 // The window is built hidden at startup and only shown and hidden (tray.rs); while hidden the page is
 // suspended, so nothing here runs while you play. Each open re-reads the settings and pad status.
 
-import { SCHEMES } from "./theme.js";
-
 const tauri = window.__TAURI__;
 const invoke = (cmd, args) => tauri.core.invoke(cmd, args);
 const $ = (id) => document.getElementById(id);
 const CIRC = 2 * Math.PI * 19;
-
-function scheme(color) {
-  const p = SCHEMES[color] ? color : "JustBlack";
-  const s = SCHEMES[p];
-  const root = document.documentElement.style;
-  const map = { "--primary": s.pri, "--on-primary": s.onp, "--sc-low": s.l1, "--sc-high": s.l3, "--sc-highest": s.l4,
-    "--on-surface": s.on, "--on-sv": s.sv, "--outline": s.ol };
-  for (const [k, v] of Object.entries(map)) root.setProperty(k, v);
-  $("pad").src = `assets/pads/${p}.png`;
-  return p;
-}
 
 function status(s) {
   const conn = s.connection;
@@ -46,7 +33,6 @@ function status(s) {
 // menu never appears half drawn.
 async function refresh() {
   const [settings, st] = await Promise.all([invoke("get_settings"), invoke("get_status")]);
-  scheme(settings.pad_color);
   status(st);
   $("auto").setAttribute("aria-checked", String(!!settings.start_with_windows));
   await $("pad").decode().catch(() => {});
